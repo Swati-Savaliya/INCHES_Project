@@ -70,7 +70,7 @@ const Footer = () => {
 
               {/* Instagram */}
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/inche.sinterior?utm_source=qr&knvt=ZHNodzZ4ODV2azY0"
                 target="_blank"
                 rel="noreferrer"
                 className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center shadow-md transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-105 hover:shadow-[0_8px_20px_rgba(221,42,123,0.45)] active:scale-95"
@@ -115,20 +115,10 @@ const Footer = () => {
               <div>
                 <div className="flex items-center gap-2 text-white font-semibold mb-1">
                   <MapPin className="w-3.5 h-3.5 text-accent" />
-                  <span>Surat Design Studio</span>
+                  <span>Mumbai Location</span>
                 </div>
                 <p className="text-surface/60 pl-5.5 leading-relaxed">
-                  VIP Road, Vesu, Surat, Gujarat 395007
-                </p>
-              </div>
-
-              <div>
-                <div className="flex items-center gap-2 text-white font-semibold mb-1">
-                  <MapPin className="w-3.5 h-3.5 text-accent" />
-                  <span>Mumbai Atelier (By Appt.)</span>
-                </div>
-                <p className="text-surface/60 pl-5.5 leading-relaxed">
-                  Bandra West, Mumbai, Maharashtra 400050
+                  305, H2 Wing, Om Misquetta Building, Misquitta Nagar, Near Krishna Nursing Home, Chhatrapati Shivaji Road, Dahisar East
                 </p>
               </div>
             </div>

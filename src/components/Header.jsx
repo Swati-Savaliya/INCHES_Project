@@ -21,7 +21,7 @@ const Header = () => {
     }, []);
 
     const navLinks = [
-        { name: 'Homeeee', href: '/', isRoute: true },
+        { name: 'Home', href: '/', isRoute: true },
         { name: 'About us', href: '/aboutus', isRoute: true },
         { name: 'Expertise', href: '/expertise', isRoute: true },
         { name: 'Gallery', href: '/gallery', isRoute: true },

@@ -5,13 +5,13 @@ import {
   PhoneCall,
   Mail,
   MapPin,
+  ChevronDown,
   MessageCircle,
   Send,
   CheckCircle2,
   Sparkles,
   User,
   Smartphone,
-  Building2,
   Clock,
   ArrowRight
 } from 'lucide-react';
@@ -27,7 +27,8 @@ const ContactPage = () => {
     name: '',
     phone: '',
     email: '',
-    city: 'Surat',
+    city: 'Mumbai',
+    customCity: '',
     service: 'Interior Architecture & Design',
     message: ''
   });
@@ -52,11 +53,15 @@ const ContactPage = () => {
   };
 
   const generateWhatsAppUrl = () => {
+    const resolvedCity = formData.city === 'Other'
+      ? (formData.customCity.trim() || 'Not specified')
+      : formData.city;
+
     const msg = `*New Contact Inquiry - INCHES Studio*%0A%0A` +
       `*Name:* ${formData.name || 'Prospective Client'}%0A` +
       `*Phone:* ${formData.phone || 'Not provided'}%0A` +
       `*Email:* ${formData.email || 'Not provided'}%0A` +
-      `*Location:* ${formData.city}%0A` +
+      `*Location:* ${resolvedCity}%0A` +
       `*Service:* ${formData.service}%0A` +
       `*Message:* ${formData.message || 'I would like to discuss a design consultation.'}`;
     return `https://wa.me/919702763876?text=${msg}`;
@@ -71,16 +76,16 @@ const ContactPage = () => {
       {/* HERO BANNER SECTION (DARK LUXURY ARCHITECTURAL)                           */}
       {/* ========================================================================= */}
       <section className="relative w-full bg-[#0E0E0E] text-white pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-8 lg:px-12 overflow-hidden border-b border-white/10">
-        
+
         {/* Ambient Warm Golden Glows */}
         <div className="absolute top-16 left-1/4 w-[500px] h-[280px] bg-accent/20 rounded-full blur-[150px] pointer-events-none" />
         <div className="absolute bottom-5 right-1/4 w-[400px] h-[220px] bg-accent/10 rounded-full blur-[130px] pointer-events-none" />
-        
+
         {/* Subtle grid pattern overlay */}
         <div className="absolute inset-0 opacity-[0.04] pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:28px_28px]" />
 
         <div className="max-w-6xl mx-auto relative z-10">
-          
+
           {/* Breadcrumb & Badge */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -102,7 +107,7 @@ const ContactPage = () => {
 
           {/* Hero Main Content */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            
+
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
@@ -117,7 +122,7 @@ const ContactPage = () => {
               </h1>
 
               <p className="font-sans text-xs sm:text-sm text-surface/75 leading-relaxed max-w-xl font-light">
-                Connect directly with principal founders <strong className="text-white font-medium">Nilesh Donga</strong> &amp; <strong className="text-white font-medium">Ar. Bhavik Savaliya</strong> for turnkey luxury residences, penthouses, and bespoke architecture across Surat, Mumbai &amp; Pan-India.
+                Connect directly with principal founders <strong className="text-white font-medium">Nilesh Donga</strong> &amp; <strong className="text-white font-medium">Ar. Bhavik Savaliya</strong> for turnkey luxury residences, penthouses, and bespoke architecture across Mumbai &amp; Pan-India.
               </p>
             </motion.div>
 
@@ -154,22 +159,14 @@ const ContactPage = () => {
                 <div className="text-[0.65rem] text-surface/50 mt-0.5">Direct Principal Line</div>
               </a>
 
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md">
-                <div className="flex items-center gap-1.5 text-accent mb-1">
-                  <Building2 className="w-3.5 h-3.5" />
-                  <span className="text-[0.6rem] uppercase tracking-wider font-semibold">Surat Studio</span>
-                </div>
-                <div className="text-xs text-white/90">Vesu, Surat</div>
-                <div className="text-[0.65rem] text-surface/50 mt-0.5">Gujarat 395007</div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md">
+              <div className="col-span-2 p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md">
                 <div className="flex items-center gap-1.5 text-accent mb-1">
                   <MapPin className="w-3.5 h-3.5" />
-                  <span className="text-[0.6rem] uppercase tracking-wider font-semibold">Mumbai Atelier</span>
+                  <span className="text-[0.6rem] uppercase tracking-wider font-semibold">Mumbai Location</span>
                 </div>
-                <div className="text-xs text-white/90">Bandra West</div>
-                <div className="text-[0.65rem] text-surface/50 mt-0.5">By Appointment</div>
+                <div className="text-xs text-white/90 leading-relaxed">
+                  Dahisar, Maharashtra
+                </div>
               </div>
             </motion.div>
 
@@ -242,7 +239,7 @@ const ContactPage = () => {
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                
+
                 {/* Name & Phone */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
@@ -257,7 +254,7 @@ const ContactPage = () => {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder="e.g. Nilesh Patel"
+                        placeholder="Enter Your Full Name"
                         className="w-full pl-10 pr-4 py-2.5 sm:py-3 bg-[#FAF6EE]/50 border border-primary/15 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-accent focus:bg-white transition-all"
                       />
                     </div>
@@ -275,7 +272,7 @@ const ContactPage = () => {
                         required
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+91 98765 43210"
+                        placeholder="Enter Your Number"
                         className="w-full pl-10 pr-4 py-2.5 sm:py-3 bg-[#FAF6EE]/50 border border-primary/15 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-accent focus:bg-white transition-all"
                       />
                     </div>
@@ -295,7 +292,7 @@ const ContactPage = () => {
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="client@domain.com"
+                        placeholder="Enter Your Email Address"
                         className="w-full pl-10 pr-4 py-2.5 sm:py-3 bg-[#FAF6EE]/50 border border-primary/15 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-accent focus:bg-white transition-all"
                       />
                     </div>
@@ -306,16 +303,68 @@ const ContactPage = () => {
                       City / Location
                     </label>
                     <div className="relative">
-                      <MapPin className="w-4 h-4 text-primary/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                      <input
-                        type="text"
+                      <MapPin className="w-4 h-4 text-primary/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <select
                         name="city"
                         value={formData.city}
                         onChange={handleChange}
-                        placeholder="e.g. Surat, Mumbai, etc."
-                        className="w-full pl-10 pr-4 py-2.5 sm:py-3 bg-[#FAF6EE]/50 border border-primary/15 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-accent focus:bg-white transition-all"
-                      />
+                        className="w-full pl-10 pr-9 py-2.5 sm:py-3 bg-[#FAF6EE]/50 border border-primary/15 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-accent focus:bg-white transition-all cursor-pointer appearance-none"
+                      >
+                        <optgroup label="Maharashtra">
+                          <option value="Mumbai">Mumbai</option>
+                          <option value="Navi Mumbai">Navi Mumbai</option>
+                          <option value="Thane">Thane</option>
+                          <option value="Pune">Pune</option>
+                          <option value="Nashik">Nashik</option>
+                          <option value="Nagpur">Nagpur</option>
+                          <option value="Aurangabad">Aurangabad</option>
+                        </optgroup>
+                        <optgroup label="Gujarat">
+                          <option value="Surat">Surat</option>
+                          <option value="Ahmedabad">Ahmedabad</option>
+                          <option value="Vadodara">Vadodara</option>
+                          <option value="Rajkot">Rajkot</option>
+                          <option value="Gandhinagar">Gandhinagar</option>
+                          <option value="Bhavnagar">Bhavnagar</option>
+                          <option value="Jamnagar">Jamnagar</option>
+                          <option value="Vapi">Vapi</option>
+                        </optgroup>
+                        <optgroup label="Major Indian Cities">
+                          <option value="Delhi NCR">Delhi NCR</option>
+                          <option value="Gurugram">Gurugram</option>
+                          <option value="Noida">Noida</option>
+                          <option value="Bengaluru">Bengaluru</option>
+                          <option value="Hyderabad">Hyderabad</option>
+                          <option value="Chennai">Chennai</option>
+                          <option value="Kolkata">Kolkata</option>
+                          <option value="Jaipur">Jaipur</option>
+                          <option value="Udaipur">Udaipur</option>
+                          <option value="Goa">Goa</option>
+                          <option value="Chandigarh">Chandigarh</option>
+                          <option value="Indore">Indore</option>
+                          <option value="Bhopal">Bhopal</option>
+                          <option value="Lucknow">Lucknow</option>
+                          <option value="Kochi">Kochi</option>
+                          <option value="Coimbatore">Coimbatore</option>
+                          <option value="Visakhapatnam">Visakhapatnam</option>
+                          <option value="Bhubaneswar">Bhubaneswar</option>
+                          <option value="Dehradun">Dehradun</option>
+                        </optgroup>
+                        <option value="Other">Other (Enter Any City)...</option>
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-primary/40 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
+                    {formData.city === 'Other' && (
+                      <input
+                        type="text"
+                        name="customCity"
+                        required
+                        value={formData.customCity}
+                        onChange={handleChange}
+                        placeholder="Enter your city / location..."
+                        className="mt-2.5 w-full px-4 py-2.5 sm:py-3 bg-[#FAF6EE]/50 border border-primary/15 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-accent focus:bg-white transition-all"
+                      />
+                    )}
                   </div>
                 </div>
 
@@ -335,6 +384,7 @@ const ContactPage = () => {
                     <option value="Luxury Penthouse / Villa Design">Luxury Penthouse / Villa Design</option>
                     <option value="Architectural Renovation">Architectural Renovation</option>
                     <option value="Commercial / Boutique Space">Commercial / Boutique Space</option>
+                    <option value="Other">Other...</option>
                   </select>
                 </div>
 
@@ -405,8 +455,8 @@ const ContactPage = () => {
             </a>
 
             <div className="bg-white/70 p-3.5 rounded-2xl border border-primary/10 flex items-center justify-center gap-2.5 text-xs text-primary/80 shadow-xs">
-              <MapPin className="w-3.5 h-3.5 text-accent" />
-              <span>Surat &amp; Mumbai</span>
+              <MapPin className="w-3.5 h-3.5 text-accent shrink-0" />
+              <span>Dahisar East, Mumbai</span>
             </div>
           </div>
 
