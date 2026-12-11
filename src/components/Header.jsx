@@ -48,14 +48,14 @@ const Header = () => {
 
     return (
         <header
-            className={`w-full fixed top-0 z-50 transition-all duration-700 ease-in-out ${scrolled ? 'bg-surface/95 backdrop-blur-md shadow-sm py-2' : 'bg-surface py-3'
+            className={`w-full fixed top-0 z-50 transition-all duration-500 ease-in-out ${scrolled ? 'bg-surface/90 backdrop-blur-md shadow-[0_4px_20px_-8px_rgba(0,0,0,0.15)] border-b border-accent/10 py-1' : 'bg-surface border-b border-transparent py-3'
                 }`}
         >
-            {/* Top thin line for extra elegance */}
-            <div className="absolute top-0 left-0 w-full h-[1px] bg-accent/20"></div>
+            {/* Top thin accent line */}
+            <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-accent/60 to-transparent"></div>
 
             <div className="max-w-[95rem] mx-auto px-4 sm:px-8 lg:px-12">
-                <div className="flex justify-between items-center h-20">
+                <div className={`flex justify-between items-center transition-all duration-500 ${scrolled ? 'h-16' : 'h-20'}`}>
 
                     {/* Logo Section */}
                     <Link
@@ -65,7 +65,7 @@ const Header = () => {
                     >
                         <svg
                             viewBox="50 85 400 290"
-                            className="h-14 sm:h-16 lg:h-[68px] w-auto max-w-[280px] drop-shadow-sm"
+                            className={`w-auto max-w-[280px] drop-shadow-sm transition-all duration-500 ${scrolled ? 'h-12 sm:h-14 lg:h-[56px]' : 'h-14 sm:h-16 lg:h-[68px]'}`}
                             aria-label="INCHES Interiors"
                         >
                             <image href="/logo_img.png" width="500" height="500" />
@@ -87,7 +87,7 @@ const Header = () => {
                                 >
                                     <span className="relative z-10">{link.name}</span>
                                     <span
-                                        className={`absolute left-1/2 -bottom-1 w-1 h-1 bg-accent rounded-full transform -translate-x-1/2 transition-all duration-300 ${isCurrent ? 'opacity-100 translate-y-0 scale-125' : 'opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0'
+                                        className={`absolute left-2 right-2 bottom-0 h-[1.5px] bg-accent origin-center transition-transform duration-300 ease-out ${isCurrent ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                                             }`}
                                     />
                                 </Link>
@@ -112,8 +112,9 @@ const Header = () => {
                         <Link
                             to="/contact"
                             onClick={() => handleRouteClick('/contact')}
-                            className="group flex items-center px-6 py-2.5 bg-transparent border border-primary text-primary hover:bg-primary hover:text-surface transition-all duration-500 font-sans text-[0.65rem] tracking-[0.25em] uppercase overflow-hidden relative cursor-pointer"
+                            className="group flex items-center px-6 py-2.5 bg-transparent border border-primary text-primary hover:text-surface transition-colors duration-500 font-sans text-[0.65rem] tracking-[0.25em] uppercase overflow-hidden relative cursor-pointer"
                         >
+                            <span className="absolute inset-0 bg-primary origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out"></span>
                             <span className="relative z-10 flex items-center">
                                 Consult Now
                                 <svg className="w-3 h-3 ml-3 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
